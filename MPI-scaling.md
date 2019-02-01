@@ -8,6 +8,7 @@
 
 ### Halo exchange
 * halo exchange with excj is synchronous. Try making asynchronous and do some other work while exchange is done.
+* [PALM]() uses isend / irecv for 4 neighbors, then wait.
 * instead of copying data to/from buffers, define an mpi data type.
 * consider MPI_Neighbor_alltoall (MPI 3)
 [MPI code examples, slides](www.mcs.anl.gov/~thakur/sc13-mpi-tutorial)
@@ -18,7 +19,8 @@
 ### Poisson solver
 * `fillps()` does three `excj()` of `pup`, `pvp`, `pwp`. The `pwp` exchange is not needed at all. 'pup' needs to be exchhanged only in i, pvp only in j - see the following code where these fields are used.
 
-* all-to-all in fourier transform could be replaced by a sequence of one-to-one. Every piece of p-data is needed only in one place. Cost: more complicated code, larger number of calls.
+Note: all-to-all in the Fourier transform: each process sends *different* pieces of data to each of the other processes. [PALM](https://palm.muk.uni-hannover.de/trac/browser/palm/trunk/SOURCE/poisfft_mod.f90) also uses this
+for the FFT transposes. 
 
 ### Current fourier logic:
 * shuffle the data so that full rows (along i) are together (among nprocx processes in a row)
@@ -30,7 +32,7 @@
 
 * solve equation system
 
-* reverse fourier transform (as above)
+* reverse Fourier transform (as above)
 
 8 all-to-all needed, within rows or columns of processors.
 
