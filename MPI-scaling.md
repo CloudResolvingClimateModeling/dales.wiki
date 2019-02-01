@@ -35,6 +35,8 @@ for the FFT transposes.
 * reverse Fourier transform (as above)
 
 8 all-to-all needed, within rows or columns of processors.
+Can avoid the innermost two shuffles, if the solve step is rewritten to work on shuffled data.
+
 
 ### Alternative (nproc < kmax):
 * shuffle data so that horizontal slices are together
