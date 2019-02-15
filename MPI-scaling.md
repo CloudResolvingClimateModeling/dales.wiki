@@ -52,3 +52,11 @@ Can avoid the innermost two shuffles, if the solve step is rewritten to work on 
 [FFTW](http://fftw.org/doc/Distributed_002dmemory-FFTW-with-MPI.html) - seems FFTW splits data only in slabs when doing 2D FFT.
 
 
+## Weak scaling tests on Lisa
+
+### Scaling tests performed with recommended type on nodes (cpu3)
+[[images/Dales_cpu3.jpg | width = 400px]]
+
+### Scaling tests performed with infiniband
+[[images/Dales4.2Scaling.jpg | width = 400px]]
+
