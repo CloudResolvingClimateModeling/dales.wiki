@@ -57,12 +57,14 @@ The MPI performance was measured and evaluated with scorep (score-p.org).
 
 ### Scaling tests performed with recommended type on nodes (cpu3).
 This set of runs were performed on 1-8 nodes starting from 4 cores up to 64. Size of single subdomain is 32X32X160 cells. Tested domain subdivision is columns, the model is either has same length in X and Y directions or 2 times longer in X direction ( for 8 and 32 subdomains). Total computation time is 2000s which corresponds to developing some clouds in the testcase.
+Scaling tests demonstrate the jump of 27.7% in computation time spend on MPI communications going from 1 to 2 nodes (i.e. from 8 to 16 cores). Of total 34.3%, 14.2% spend on sendrecv, 15.4% on alltoall and 4.7% on allreduce.
+For biggest run on 64 cores the total computation time spend on MPI communications is 46.7%.
 [[images/Dales_cpu3.jpg | width = 400px]]
 
 ### Scaling tests performed with infiniband.
 This set of runs were performed with the same setting of the model.
 Scaling tests also demonstrate the jump in percentage of total computation time going from one to 2 nodes.
-However the jump is only 6,7% in total: 2.6% goes to sendrecev, 4% to alltoall and 0.2% to allreduce.
+However the jump is only 6,7% in total: 2.6% goes to sendrecv, 4% to alltoall and 0.2% to allreduce.
 
 [[images/Dales4.2Scaling.jpg | width = 400px]]
 
