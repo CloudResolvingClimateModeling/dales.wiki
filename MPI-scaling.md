@@ -57,6 +57,7 @@ The MPI performance was measured and evaluated with scorep (score-p.org).
 
 ### Scaling tests performed with recommended type on nodes (cpu3).
 This set of runs were performed on 1-8 nodes starting from 4 cores up to 64. Size of single subdomain is 32X32X160 cells. Tested domain subdivision is columns, the model is either has same length in X and Y directions or 2 times longer in X direction ( for 8 and 32 subdomains). Total computation time is 2000s which corresponds to developing some clouds in the testcase.
+
 Scaling tests demonstrate the jump of 27.7% in computation time spend on MPI communications going from 1 to 2 nodes (i.e. from 8 to 16 cores). Of total 34.3%, 14.2% spend on sendrecv, 15.4% on alltoall and 4.7% on allreduce.
 For biggest run on 64 cores the total computation time spend on MPI communications is 46.7%.
 
