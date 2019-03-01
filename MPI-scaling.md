@@ -51,6 +51,7 @@ Can avoid the innermost two shuffles, if the solve step is rewritten to work on 
 ### Try an MPI FFT library. 
 [FFTW](http://fftw.org/doc/Distributed_002dmemory-FFTW-with-MPI.html) - seems FFTW splits data only in slabs when doing 2D FFT.
 
+[P3DFFT](https://www.p3dfft.net/) - works with FFTW and supports 2D decomposition. Seems to leave the transformed data in a different decomposition, i.e. does not perform the innermost shuffling. Faster but requires adapting the equation solving code.
 
 ## Weak scaling tests on Lisa.
 The MPI performance was measured and evaluated with scorep (score-p.org).
